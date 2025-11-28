@@ -1,0 +1,168 @@
+<!-- TasteVille Complete Website with Menu + Add-to-Cart Form -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TasteVille - Home</title>
+    <style>
+        body { margin:0; font-family:'Poppins',sans-serif; background:#fff9f3; }
+        nav { background:#ff6f61; padding:15px; text-align:center; }
+        nav a { color:white; margin:0 20px; text-decoration:none; font-weight:bold; font-size:1.2rem; }
+        header { text-align:center; padding:80px 20px; background:#ffe6df; }
+        header h1 { font-size:3rem; color:#ff6f61; }
+        header p { font-size:1.3rem; }
+        .btn { background:#ff6f61; padding:12px 25px; border-radius:10px; color:white; text-decoration:none; font-size:1.2rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#menu">Menu</a>
+    <a href="feedback.html">Feedback</a>
+</nav>
+
+<header id="home">
+    <h1>Welcome to TasteVille</h1>
+    <p>Delicious food made with love. Explore our menu and order now!</p>
+    <a href="#menu" class="btn">View Menu</a>
+</header>
+
+<!-- MENU SECTION -->
+<section id="menu" style="padding:40px; max-width:1100px; margin:auto;">
+    <h2 style="text-align:center; color:#ff6f61; font-size:2.2rem;">Our Menu</h2>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:25px; margin-top:30px;">
+
+        <!-- ITEM 1 -->
+        <div style="background:white; border-radius:20px; padding:20px; box-shadow:0 5px 20px rgba(0,0,0,0.1);">
+            <img src="chicken.jpeg" style="width:100%; border-radius:15px;">
+            <h3>Grilled Chicken</h3>
+            <p style="color:#ff6f61; font-weight:bold;">₹250</p>
+            <button onclick="openForm('Grilled Chicken')" style="padding:10px; width:100%; background:#ff6f61; color:white; border:none; border-radius:10px;">Add to Cart</button>
+        </div>
+
+        <!-- ITEM 2 -->
+        <div style="background:white; border-radius:20px; padding:20px; box-shadow:0 5px 20px rgba(0,0,0,0.1);">
+            <img src="pizza.jpeg" style="width:100%; border-radius:15px;">
+            <h3>Veggie Pizza</h3>
+            <p style="color:#ff6f61; font-weight:bold;">₹300</p>
+            <button onclick="openForm('Veggie Pizza')" style="padding:10px; width:100%; background:#ff6f61; color:white; border:none; border-radius:10px;">Add to Cart</button>
+        </div>
+
+        <!-- ITEM 3 -->
+        <div style="background:white; border-radius:20px; padding:20px; box-shadow:0 5px 20px rgba(0,0,0,0.1);">
+            <img src="pasta.jpeg" style="width:100%; border-radius:15px;">
+            <h3>Pasta Alfredo</h3>
+            <p style="color:#ff6f61; font-weight:bold;">₹220</p>
+            <button onclick="openForm('Pasta Alfredo')" style="padding:10px; width:100%; background:#ff6f61; color:white; border:none; border-radius:10px;">Add to Cart</button>
+        </div>
+
+        <!-- ITEM 4 -->
+        <div style="background:white; border-radius:20px; padding:20px; box-shadow:0 5px 20px rgba(0,0,0,0.1);">
+            <img src="burger.jpeg" style="width:100%; border-radius:15px;">
+            <h3>Cheese Burger</h3>
+            <p style="color:#ff6f61; font-weight:bold;">₹180</p>
+            <button onclick="openForm('Cheese Burger')" style="padding:10px; width:100%; background:#ff6f61; color:white; border:none; border-radius:10px;">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ORDER FORM POPUP -->
+<div id="orderForm" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center;">
+    <div style="background:white; padding:30px; width:400px; border-radius:20px;">
+        <h2 style="color:#ff6f61; text-align:center;">Order Form</h2>
+        <form id="cartForm">
+            <label>Selected Item</label>
+            <input id="foodItem" type="text" readonly style="width:100%; padding:10px; margin-bottom:10px;">
+
+            <label>Your Name</label>
+            <input type="text" required style="width:100%; padding:10px; margin-bottom:10px;">
+
+            <label>Phone Number</label>
+            <input type="text" required style="width:100%; padding:10px; margin-bottom:10px;">
+
+            <label>Address</label>
+            <textarea required style="width:100%; padding:10px; height:80px;"></textarea>
+
+            <button type="submit" style="width:100%; padding:12px; background:#ff6f61; color:white; border:none; border-radius:10px; margin-top:10px;">Place Order</button>
+            <button type="button" onclick="closeForm()" style="width:100%; padding:12px; background:#ccc; border:none; border-radius:10px; margin-top:10px;">Cancel</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function openForm(item) {
+    document.getElementById('foodItem').value = item;
+    document.getElementById('orderForm').style.display = 'flex';
+}
+
+function closeForm() {
+    document.getElementById('orderForm').style.display = 'none';
+}
+
+document.getElementById('cartForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert("🎉 Order placed successfully!");
+    closeForm();
+});
+</script>
+
+</body>
+</html>
+
+<!-- ===================== FEEDBACK PAGE ===================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TasteVille Feedback</title>
+  <style>
+    body { font-family:'Poppins',sans-serif; margin:0; background:#fff9f3; }
+    nav { background:#ff6f61; padding:15px; text-align:center; }
+    nav a { color:white; margin:0 20px; text-decoration:none; font-weight:bold; font-size:1.2rem; }
+    nav a.active { text-decoration:underline; }
+    .feedback-container { max-width:500px; margin:50px auto; background:white; padding:30px; border-radius:20px; box-shadow:0 5px 20px rgba(0,0,0,0.1); text-align:center; }
+    input, select, textarea, button { width:100%; padding:12px; margin-top:12px; border-radius:10px; border:1px solid #ddd; font-size:1rem; }
+    button { background:#ff6f61; color:white; border:none; cursor:pointer; }
+    button:hover { background:#ff443d; }
+  </style>
+</head>
+<body>
+  <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#menu">Menu</a>
+      <a href="feedback.html" class="active">Feedback</a>
+  </nav>
+
+  <div class="feedback-container">
+    <h2>We Value Your Feedback ❤️</h2>
+    <p>Your experience helps us improve TasteVille every day.</p>
+    <form id="feedbackForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <label>Rate Your Experience</label>
+      <select id="rating" required>
+        <option value="">Choose rating</option>
+        <option value="5">⭐ ⭐ ⭐ ⭐ ⭐ Excellent</option>
+        <option value="4">⭐ ⭐ ⭐ ⭐ Good</option>
+        <option value="3">⭐ ⭐ ⭐ Average</option>
+        <option value="2">⭐ ⭐ Poor</option>
+        <option value="1">⭐ Very Bad</option>
+      </select>
+      <textarea id="message" placeholder="Write your feedback..." required></textarea>
+      <button type="submit">Submit Feedback</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Thank you for your feedback! ❤️");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
